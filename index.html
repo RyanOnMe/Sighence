@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#166bb4">
+  <title>唉，科学！ · Sighence</title>
+  <meta name="description" content="世界这么美好，而你是研究生。《唉，科学！》实机画面与玩法期刊。">
+  <link rel="icon" href="assets/mascot.png" type="image/png">
+  <link rel="preload" as="image" href="assets/lab-day.webp">
+  <link rel="stylesheet" href="print.css">
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 2 22 12 5 22Z"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <section id="lab" aria-labelledby="title">
+      <div class="diorama">
+        <img src="assets/lab-day.webp" fetchpriority="high" width="1920" height="1080" alt="小牛马在 B-402 等离心机转完。" data-alt="A sleepy grad student waits for the centrifuge in B-402.">
+        <video id="loop" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/lab-day.mp4"></video>
+      </div>
+      <header>
+        <a href="#lab" class="brand">
+          <img class="mascot" src="assets/mascot.png" width="56" height="56" alt="">
+          <img class="name" src="assets/culture.svg" alt="唉，科学！">
+        </a>
+        <nav>
+          <a href="#gameplay" data-en="Gameplay">实机</a>
+          <a href="#journals" data-en="Journals">期刊</a>
+          <button id="language" aria-label="Switch to English">EN</button>
+        </nav>
+      </header>
+      <div class="intro">
+        <h1 id="title"><img src="assets/e-en.svg" width="4117" height="1250" alt="Sighence"></h1>
+        <p data-en="The world is beautiful, and you’re a grad student.">世界这么美好，而你是研究生。</p>
+      </div>
+      <a class="down" href="#gameplay" aria-label="观看实机" data-label="Watch gameplay"><svg viewBox="0 0 28 28"><path d="m4 9 10 10 10-10"/></svg></a>
+      <button id="motion" aria-label="播放动画" hidden>
+        <svg viewBox="0 0 24 24" class="pause"><path d="M8 4v16m8-16v16" stroke-width="4"/></svg>
+        <svg class="resume"><use href="#play"/></svg>
+      </button>
+    </section>
+    <section id="gameplay" aria-label="实机" data-label="Gameplay">
+      <div class="player">
+        <video id="game" src="assets/first-shift.mp4" poster="assets/shift.jpg" controls playsinline preload="none" width="1280" height="720"
+               aria-label="第一章实机，无声" data-label="Chapter one gameplay, silent"></video>
+        <button id="start" aria-label="播放实机" data-label="Play gameplay video" hidden>
+          <svg aria-hidden="true"><use href="#play"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="journals" aria-labelledby="journal-title">
+      <div class="bound">
+        <h2 id="journal-title" data-en="Field guides">玩法期刊</h2>
+        <div class="shelf">
+          <button class="issue balance" aria-expanded="false" aria-controls="reader">
+            <span class="cover">
+              <span class="ink">
+                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 01</b><b>B–402</b></span>
+                <img class="imprint" src="assets/e-en.svg" alt="">
+                <span class="art rotor">
+                  <span class="disk"></span>
+                  <img class="foal" src="assets/threequarter.webp" alt="" loading="lazy">
+                  <svg class="orbit" viewBox="0 0 320 300" aria-hidden="true">
+                    <g transform="rotate(-16 160 155)"><ellipse cx="160" cy="155" rx="151" ry="50" stroke="#bb1828" fill="none" stroke-width="2.3" stroke-dasharray="4 5"/>
+                    <g stroke="#bb1828" fill="#fff9ed" stroke-width="3"><circle cx="12" cy="150" r="9"/><circle cx="308" cy="160" r="9"/></g></g>
+                  </svg>
+                </span>
+                <span class="cover-title" data-en="Balancing tubes">离心配平</span>
+                <span class="folio end"><b data-en="Opposite slots">OPPOSITE SLOTS</b><b>1–1</b></span>
+              </span>
+            </span>
+            <span class="hook"><strong data-en="Which slot takes the second tube?">第二管放哪儿？</strong><svg><use href="#arr"/></svg></span>
+          </button>
+          <button class="issue delivery" aria-expanded="false" aria-controls="reader">
+            <span class="cover">
+              <span class="ink">
+                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 02</b><b>B–402</b></span>
+                <img class="imprint" src="assets/e-en.svg" alt="">
+                <span class="art notes">
+                  <svg viewBox="0 0 320 300" class="checklist" aria-hidden="true">
+                    <g transform="translate(206 32) rotate(14)" stroke="#1e459a" stroke-width="3">
+                      <rect width="108" height="136" fill="#fffdf3"/><path d="M22 24h64M22 30h41M42 58h44M42 88h44M42 116h36"/>
+                      <path fill="none" d="M17 48h15v15H17zM17 78h15v15H17zM17 108h15v15H17z"/>
+                      <path d="M16 54l9 8 17-24M16 84l9 8 17-24" fill="none" stroke="#fa562f" stroke-width="6"/>
+                    </g>
+                  </svg>
+                  <img class="foal" src="assets/opposite45.webp" alt="" loading="lazy">
+                  <svg class="stroke" viewBox="0 0 320 300" aria-hidden="true"><path fill="none" stroke="#f15634" stroke-linecap="round" stroke-width="4" d="M85 168Q-63 292 213 192C364 135 318 101 238 120M50 248l53-13"/></svg>
+                </span>
+                <span class="cover-title" data-en="Filling orders">整单交付</span>
+                <span class="folio end"><b data-en="Two items, one order">TWO ITEMS, ONE ORDER</b><b>1–3</b></span>
+              </span>
+            </span>
+            <span class="hook"><strong data-en="Can the sample wait?">报告没好，样本怎么办？</strong><svg><use href="#arr"/></svg></span>
+          </button>
+          <button class="issue fault" aria-expanded="false" aria-controls="reader">
+            <span class="cover">
+              <span class="ink">
+                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 03</b><b>B–402</b></span>
+                <img class="imprint" src="assets/e-en.svg" alt="">
+                <span class="art alert">
+                  <img class="foal" src="assets/front.webp" alt="" loading="lazy">
+                  <svg class="notice" viewBox="0 0 320 300" aria-hidden="true"><path fill="#ffdb6c" d="M235 90 249 14l23 6-30 73zm15 10 47-45 11 18-55 33z"/></svg>
+                </span>
+                <span class="cover-title" data-en="Breakdowns">停机报修</span>
+                <span class="folio end"><b data-en="Call for repairs">CALL FOR REPAIRS</b><b>1–4</b></span>
+              </span>
+            </span>
+            <span class="hook"><strong data-en="The only centrifuge just died.">离心机罢工了。</strong><svg><use href="#arr"/></svg></span>
+          </button>
+          <button class="issue algae" aria-expanded="false" aria-controls="reader">
+            <span class="cover">
+              <span class="ink">
+                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 04</b><b>B–403</b></span>
+                <img class="imprint" src="assets/e-en.svg" alt="">
+                <span class="art dish">
+                  <span class="petri"></span>
+                  <img class="foal" src="assets/overhead.webp" alt="" loading="lazy">
+                  <svg class="bubbles" viewBox="0 0 320 300" aria-hidden="true">
+                    <g fill="#4cab78" stroke="#73d9ac" stroke-width="1.5"><circle cx="18" cy="55" r="29"/><circle cx="300" cy="194" r="30"/><circle cx="78" cy="278" r="14"/><circle cx="285" cy="67" r="17"/></g>
+                    <g fill="#d6ffa0"><circle cx="10" cy="46" r="8"/><circle cx="61" cy="212" r="10"/><circle cx="76" cy="200" r="4"/><circle cx="273" cy="36" r="5"/><circle cx="249" cy="218" r="5"/><circle cx="290" cy="181" r="8"/><circle cx="282" cy="61" r="5"/><circle cx="51" cy="90" r="4"/></g>
+                  </svg>
+                </span>
+                <span class="cover-title" data-en="Twin cultures">双槽培养</span>
+                <span class="folio end"><b data-en="Harvest in time">HARVEST IN TIME</b><b>2–3</b></span>
+              </span>
+            </span>
+            <span class="hook"><strong data-en="Which tray comes out first?">两层培养箱，先收哪层？</strong><svg><use href="#arr"/></svg></span>
+          </button>
+        </div>
+        <section id="reader" aria-labelledby="issue-title" tabindex="-1" hidden>
+          <div class="bar">
+            <h3 id="issue-title"></h3>
+            <small id="level"></small>
+            <button id="close" aria-label="合上期刊" data-label="Close journal"><svg><use href="#cross"/></svg></button>
+          </div>
+          <div class="story">
+            <div class="feature">
+              <video id="guide" controls playsinline muted preload="metadata" width="1280" height="720"></video>
+              <div class="chapters" role="group" aria-label="跳至实机片段" data-label="Jump to a moment"></div>
+            </div>
+            <ol id="steps"></ol>
+          </div>
+          <div class="paging">
+            <button id="prev"><svg><use href="#arr"/></svg><span data-en="Previous">上一期</span></button>
+            <button id="next"><span data-en="Next">下一期</span><svg><use href="#arr"/></svg></button>
+          </div>
+        </section>
+        <footer>
+          <div><img src="assets/mascot.png" alt="" width="36" height="36">© Sighence</div>
+          <a href="#lab" aria-label="返回顶部" data-label="Back to top"><svg><use href="#arr"/></svg></a>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
