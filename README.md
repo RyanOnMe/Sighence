@@ -4,6 +4,10 @@
 
 用浏览器直接打开 `index.html` 即可本地预览。也可以在本目录执行 `python3 -m http.server 8000 --bind 127.0.0.1`，再访问[本地页面](http://127.0.0.1:8000/)。GitHub Pages 从 `main` 根目录发布，页面使用相对路径，无需构建。
 
+## 试玩下载
+
+首页的 Windows x64 和 macOS 通用版按钮直连 [GitHub Release](https://github.com/RyanOnMe/Sighence/releases/tag/demo-20261224) 中的 EXE 和 DMG。游戏内语言为简体中文，安装说明和 SHA-256 校验文件随版本发布。下次更新时先确认两端附件均可匿名下载，再一起更新首页的安装包链接与版本说明。
+
 ## 页面内容
 
 - 首屏播放 7 秒的 B-402 动画。右下角可以暂停。系统开启减少动态效果时，默认显示第一帧。

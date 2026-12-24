@@ -462,6 +462,48 @@ footer a svg {rotate:-90deg}
   #gameplay {padding:9svh 0}
   .player {width:min(84vw,140svh)}
 }
+/* Native installers share the title's left-hand field, clear of the character. */
+.downloads,.release {display:flex;justify-content:center;align-items:center}
+.downloads {gap:clamp(10px,2.6cqw,20px);margin-top:clamp(22px,6.5cqw,48px)}
+.downloads a {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+  width:min(41%,260px);min-height:50px;gap:2cqw;
+  padding:clamp(9px,2cqw,17px) clamp(12px,3.2cqw,26px);
+  border-radius:clamp(11px,2.8cqw,22px);background:var(--paper);color:var(--ink);
+  box-shadow:0 3px 0 #b4daed,0 8px 24px #061b3540;
+  text-align:left;line-height:1.1;transition:transform .18s var(--ease),background .18s;
+}
+.downloads a>span {flex:1}
+.downloads strong,.downloads small {display:block;white-space:nowrap}
+.downloads strong {font-size:clamp(15px,3.65cqw,24px);letter-spacing:-.02em}
+.downloads small {font-weight:600;color:#3d607d;margin-top:.35em;font-size:clamp(11px,2.22cqw,15px)}
+.downloads .platform {width:clamp(20px,5.6cqw,38px);height:auto;fill:currentColor;stroke:none}
+.downloads .save {width:clamp(18px,4.3cqw,29px);height:auto;color:var(--blue)}
+.release {
+  margin-top:clamp(14px,3.5cqw,26px);gap:1em;font-size:clamp(12px,2.52cqw,18px);
+  font-weight:600;text-shadow:0 1px 5px #031b37,0 1px 10px #031b3799;
+}
+.release a {text-decoration:underline;text-underline-offset:.26em;text-decoration-color:#ffffffb3;padding:8px 0;margin:-8px 0}
+@media(hover:hover) {
+  .downloads a:hover {transform:translateY(-3px);background:#e5f6ff}
+  .release a:hover {text-decoration-thickness:2px;text-decoration-color:white}
+}
+.downloads a:active {transform:translateY(2px);box-shadow:0 1px 0 #b4daed}
+@container (max-width:420px) {
+  .downloads a {width:48%;padding-inline:3cqw}
+}
+@container (max-width:316px) {
+  .downloads .save {display:none}
+  .downloads a {gap:3cqw}
+}
+@media(max-aspect-ratio:11/10) {
+  .intro {padding-bottom:max(11svh,72px)}
+}
+@media(orientation:landscape) and (max-height:600px) {
+  .downloads {margin-top:16px}
+  .downloads a {min-height:42px;padding-block:6px}
+  .release {margin-top:13px}
+}
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   *,*:before,*:after {transition:none!important}
