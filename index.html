@@ -62,8 +62,10 @@
     </section>
     <section id="gameplay" aria-label="实机" data-label="Gameplay">
       <div class="player">
-        <video id="game" src="assets/first-shift.mp4" poster="assets/shift.jpg" controls playsinline preload="none" width="1280" height="720"
-               aria-label="第一章实机，无声" data-label="Chapter one gameplay, silent"></video>
+        <video id="game" src="assets/first-shift.mp4?v=6b8ed89" poster="assets/shift.jpg?v=6b8ed89" controls playsinline preload="none" width="1920" height="1080"
+               aria-label="第一、二章实机混剪，含游戏原声" data-label="Chapters 1 and 2 gameplay with game audio">
+          <track kind="subtitles" label="English" srclang="en" src="assets/shifts.en.vtt">
+        </video>
         <button id="start" aria-label="播放实机" data-label="Play gameplay video" hidden>
           <svg aria-hidden="true"><use href="#play"/></svg>
         </button>
