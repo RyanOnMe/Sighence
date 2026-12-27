@@ -47,6 +47,12 @@ motion.onclick = () => {
   if (wanted) game.pause();
   syncMotion();
 };
+// Resolve the journal link before observing the hero, so a scroll through
+// the first screen doesn't start a video download on the way to the covers.
+if (location.hash === '#journals' && !window.scrollY) {
+  for (const image of list('.issue .portrait')) image.fetchPriority = 'high';
+  find('#journals').scrollIntoView({behavior:'instant'});
+}
 new IntersectionObserver(([entry]) => {
   visible = entry.intersectionRatio >= .01;
   syncMotion();
