@@ -120,216 +120,9 @@ h1 img {width:100%;filter:brightness(0) invert(1)}
 #start svg {width:11%;height:auto;aspect-ratio:1;transition:transform .2s var(--ease)}
 #start:active svg {transform:scale(.95)}
 
-/* The printed covers keep their ink, paper and the shape of the Culture masthead. */
-#journals {
-  --red-ink: brightness(0) saturate(100%) invert(14%) sepia(86%) saturate(3461%) hue-rotate(344deg) brightness(88%);
-  --blue-ink: brightness(0) saturate(100%) invert(22%) sepia(75%) saturate(1996%) hue-rotate(202deg) brightness(83%);
-  background:linear-gradient(155deg,#fffef8,#f6f2e8)}
-.bound {
-  display:flex;
-  flex-direction:column;
-  width:min(calc(100% - var(--edge)*2),1700px);
-  min-height:min(100svh,1120px);
-  margin:auto;
-  padding-top:clamp(42px,7svh,110px);
-}
-#journal-title {font-size:clamp(34px,3.25vw,68px);font-weight:750;text-align:center;letter-spacing:.06em;line-height:1.2}
-:lang(en) #journal-title {letter-spacing:-.04em}
-.shelf {
-  flex:1;
-  display:grid;
-  align-content:center;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:4%;
-  padding:clamp(52px,5vw,100px) 0 clamp(48px,4.55vw,98px);
-  perspective:2300px;
-}
-.folio,.hook,.paging,.paging button,footer,footer>* {display:flex;align-items:center}
-.folio,.hook,.paging,footer {justify-content:space-between}
-.student{--stock:#fff9ed;--print:#151d26;--accent:#bc1f32;--r:-3deg}
-.issue{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left}
-.senior{--stock:#e2edff;--print:#13388d;--accent:#183e95;--r:2.1deg}
-.advisor{--stock:#bd122b;--print:#fff9ee;--accent:#bc172d;--r:-1.75deg}
-.turtle{--stock:#053a34;--print:#e0ffa3;--accent:#06503d;--r:3.25deg}
-.cover{display:block;isolation:isolate;container-type:inline-size;position:relative;width:96%;margin:0 auto clamp(32px,3.1vw,62px);aspect-ratio:554/784;
-  transform:rotate(var(--r));transform-origin:50% 80%;transition:transform .24s var(--ease);
-  box-shadow:0 1px #beaf96,0 3px #fff,0 4px #cfc4b2,0 6px #fffbf4,1px 7px 2px #3a240d38,6px 18px 20px -6px #452d1b44}
-.cover:after{content:"";inset:0;position:absolute;pointer-events:none;background:linear-gradient(90deg,#0005,transparent 1.15%,#fff3 2%,#0002 2.95%,transparent 4%,#fff1 10%,transparent 25%,#ffffff00 96%,#fff2)}
-.ink{position:absolute;inset:0;display:block;padding:3.4cqw 5cqw 4cqw;overflow:hidden;color:var(--print);background:var(--stock);line-height:1}
-.folio{font:700 3.1cqw/1.1 Arial,sans-serif;letter-spacing:.01em;border-bottom:.48cqw solid;padding-bottom:2cqw}
-.imprint {
-  position:absolute;
-  top:6.8%;
-  left:4%;
-  width:93%;
-  aspect-ratio:4117/1250;
-}
-.student .imprint {filter:var(--red-ink)}
-.senior .imprint {filter:var(--blue-ink)}
-.advisor .imprint {filter:brightness(0) invert(1)}
-.turtle .imprint {filter:brightness(0) saturate(100%) invert(91%) sepia(33%) saturate(584%) hue-rotate(28deg) brightness(110%)}
-.art,.art svg,.art .portrait,.disk,.petri,.cover-title,.end{display:block;position:absolute}
-.art{inset:27.2% 0 22.9%;overflow:hidden}
-.art svg{inset:0;width:100%;height:100%}
-.art .portrait{width:73%;left:13.5%;top:-2%}
-.disk{width:68%;left:16%;top:2%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at center,#ed443b 0 8cqw,#f35646 8cqw 8.55cqw)}
-.rotor .portrait{z-index:1}.orbit{transform:rotate(-6deg) scaleX(1.22)}
-.notes{background:linear-gradient(90deg,transparent 10%,#ec816866 10% 10.5%,transparent 10.5% 11%,#ec816866 11% 11.45%,transparent 11.45%),repeating-linear-gradient(#93b5e489 0 .3cqw,transparent .3cqw 5.25cqw)}
-.notes .portrait{top:-.5%;left:4%;width:72%}
-.notes .checklist{transform:translateX(11%) rotate(2deg)}
-.stroke{transform:scale(1.19)}
-.advisor .art{bottom:0}
-.alert .portrait{left:-28%;top:6%;width:156%;max-width:none}
-.advisor .ink:after{position:absolute;content:"";inset:59% 0 0;background:linear-gradient(transparent,#12141af5 68%);pointer-events:none}
-.alert .notice{inset:0 3.2% auto auto;width:16.4%;height:auto}
-.petri{width:67%;left:17%;top:4%;aspect-ratio:1;background:#b0ee94;border-radius:50%;box-shadow:inset 0 0 0 1cqw #236f61,inset 0 0 0 1.4cqw #c2ffd9,inset 0 0 0 3.5cqw #38bd88,inset 0 0 0 7cqw #73dd94}
-.dish .portrait{width:72%;left:14%;top:-1%;transform:rotate(-6deg)}
-.bubbles{transform:scaleX(1.32)}
-.cover-title,.end{z-index:1;left:5%;right:5%}
-.cover-title{bottom:8%;font-weight:800;font-size:10.1cqw;line-height:1.15;letter-spacing:-.03em;border-top:.46cqw solid;padding-top:2.6cqw}
-.end{display:flex;bottom:3.1cqw;border:none;padding:0;font-size:2.85cqw}
-:lang(en) .cover-title{font-size:8.9cqw;letter-spacing:-.045em}
-.hook {gap:.52em;font-size:clamp(16px,1.28vw,24px);line-height:1.42;letter-spacing:-.03em}
-.hook strong {text-wrap:balance}
-.hook svg {rotate:45deg;width:1em;height:1em;transition:transform .2s}
-
-/* The four portraits sit on the same paper and ink as the covers. */
-#reader {
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-self:center;
-  width:min(100%,max(730px,130svh),1280px);
-  outline:none;
-  scroll-margin-block:12px;
-  padding:clamp(22px,4svh,68px) 0 clamp(12px,2svh,38px);
-}
-.pages {
-  isolation:isolate;
-  position:relative;
-  container-type:inline-size;
-  color:var(--ink);
-  background:var(--paper);
-  box-shadow:0 1px #bcaf97,0 3px #fff,0 4px #d1c6b0,0 6px #fffef8,
-             1px 7px 2px #452d1b38,4px 15px 30px -8px #452d1b44;
-}
-.pages article {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  min-height:47cqw;
-}
-.pages article::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,#40271310,transparent 1%,transparent 44%,#532d1008 47%,
-             #41240529 49.87%,#38220854 50%,#5520001f 50.3%,#502d0a08 53%,transparent 56%,
-             transparent 99%,#532d100e);
-  pointer-events:none;
-}
-.plate {
-  position:relative;
-  isolation:isolate;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  background:var(--stock);
-}
-.plate::before,.plate::after {content:"";position:absolute;z-index:-1}
-.plate img {width:96%;filter:drop-shadow(0 1.5cqw 1.2cqw #2c180f30)}
-.student .plate::before {
-  width:77%;
-  aspect-ratio:1;
-  border-radius:50%;
-  background:repeating-radial-gradient(circle,#ed443b 0 4.3cqw,#f45646 4.4cqw 4.55cqw);
-}
-.student .plate::after {
-  width:108%;
-  height:36%;
-  border:2px dashed #b512288f;
-  border-radius:50%;
-  transform:rotate(-20deg)
-}
-.senior .plate {
-  background:linear-gradient(90deg,transparent 13%,#e879606b 13% 13.4%,transparent 13.4% 14%,#e879606b 14% 14.4%,transparent 14.4%),
-    repeating-linear-gradient(#8aaadb73 0 1px,transparent 1px 3.2cqw),var(--stock);
-}
-.senior .plate::after {
-  width:94%;
-  height:21%;
-  border:.32cqw solid #f15634;
-  border-radius:50%;
-  transform:translateY(-24%) rotate(-24deg);
-}
-.advisor .plate::before {
-  background:#ffdf79;
-  inset:5% 7% 68% 67%;
-  clip-path:polygon(0 84%,23% 2%,47% 11%,8% 87%,18% 86%,83% 23%,98% 47%,21% 93%,18% 86%,8% 87%);
-}
-.turtle .plate::before {
-  width:74%;
-  aspect-ratio:1;
-  border-radius:50%;
-  background:#73dd94;
-  box-shadow:inset 0 0 0 .5cqw #236f61,inset 0 0 0 .74cqw #c2ffd9,
-             inset 0 0 0 1.75cqw #38bd88,inset 0 0 0 4cqw #b0ee94;
-}
-.turtle .plate::after {
-  inset:0;
-  background:radial-gradient(circle at 9% 20%,#daff91 0 1.2%,#4bab78 1.4% 4%,transparent 4.2%),
-             radial-gradient(circle at 92% 38%,#4bab78 0 3%,transparent 3.2%),
-             radial-gradient(circle at 77% 10%,#e0ffa3 0 .8%,transparent 1%),
-             radial-gradient(circle at 14% 43%,#e0ffa3 0 1.1%,transparent 1.3%);
-}
-.copy {
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:3.25cqw 4.4cqw 4.8cqw 5.2cqw;
-  font-size:clamp(16px,1.8cqw,23px);
-  line-height:1.76;
-  text-wrap:pretty;
-  line-break:strict;
-}
-.running {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid;
-  padding-bottom:1.1cqw;
-  font:700 clamp(11px,1.12cqw,16px)/1 Arial,sans-serif;
-  color:var(--accent);
-  margin-bottom:auto;
-}
-.running img {width:24%}
-.student .running img {filter:var(--red-ink)}
-.senior .running img {filter:var(--blue-ink)}
-.advisor .running img {filter:var(--red-ink)}
-.turtle .running img {filter:brightness(0) saturate(100%) invert(21%) sepia(38%) saturate(900%) hue-rotate(116deg)}
-.copy h3 {
-  font-size:clamp(32px,4.5cqw,64px);
-  line-height:1.15;
-  margin:2.8cqw 0 2.2cqw;
-  font-weight:800;
-}
-.copy p+p {margin-top:1em}
-.copy p.last {
-  margin:1.75em 0 auto;
-  color:var(--accent);
-  font-size:1.13em;
-  font-weight:700;
-  line-height:1.48;
-  text-wrap:balance;
-}
-:lang(en) .copy {line-height:1.45}
-:lang(en) .copy h3 {letter-spacing:-.045em}
-.paging {margin-top:clamp(18px,2.6svh,40px);font-weight:600}
-.paging button,footer>div {gap:10px;min-height:44px}
-.paging button {transition:transform .14s var(--ease)}
-.paging button:active,.issue:active .cover {transform:scale(.975)}
-#prev svg {rotate:180deg}
-#close svg {width:1em;height:1em}
+footer,footer>* {display:flex;align-items:center}
+footer {justify-content:space-between}
+footer>div {gap:10px;min-height:44px}
 footer a {width:44px;height:44px;display:grid;place-items:center;margin-left:auto;margin-right:-8px}
 footer a svg {width:26px;height:26px}
 footer {border-top:1px solid var(--ink);padding:20px 0;font-size:14px;font-weight:600}
@@ -339,9 +132,6 @@ footer a svg {rotate:-90deg}
   nav a:hover,nav button:hover {text-decoration:underline;text-underline-offset:.34em}
   #start:hover {background:#0019363b}
   #start:hover svg {transform:scale(1.08)}
-  .issue:hover:not(:active) .cover {transform:translateY(-9px) rotateX(-3deg) rotateY(-5deg);box-shadow:0 2px #d3c6af,0 6px #fffdf0,3px 24px 30px #221c133b}
-  .issue:hover .hook {color:var(--accent)}
-  .paging button:hover {color:var(--blue)}
 }
 @media(min-aspect-ratio:1101/1000) and (max-aspect-ratio:3/2) {
   .intro {max-width:42vw}
@@ -349,13 +139,8 @@ footer a svg {rotate:-90deg}
 @media(max-width:1100px) {
   :root {--edge:4.75vw}
   .intro {width:43.5vw}
-  .shelf {gap:3%}
 }
 @media(max-width:920px) {
-  .shelf {grid-template-columns:repeat(2,minmax(0,1fr));padding:52px 1% 44px;gap:48px 8%}
-  .hook {font-size:clamp(15px,2.45vw,23px)}
-  .issue {--r:-2deg}
-  .issue:nth-child(even) {--r:2deg}
   .player {width:min(88vw,142svh)}
 }
 @media (max-aspect-ratio:11/10) {
@@ -379,48 +164,6 @@ footer a svg {rotate:-90deg}
   #gameplay {min-height:0;padding:9vw 0}
   .player {width:90vw}
 }
-@media(max-width:760px) and (orientation:portrait), (max-width:575px) {
-  #reader {width:min(100%,510px);padding:18px 0 12px}
-  .bound {padding-top:clamp(24px,4.7svh,42px)}
-  .pages article {grid-template-columns:1fr}
-  .pages article::after {display:none}
-  .plate {height:clamp(146px,calc(100svh - 468px),min(33svh,340px))}
-  .plate img {width:auto;height:100%;min-height:0;min-width:0;position:absolute}
-  .student .plate::before,.turtle .plate::before {width:auto;height:88%}
-  .senior .plate {background-size:100% 100%,auto 21px}
-  .advisor .plate::before {left:73%;right:10%}
-  .copy {padding:5.8cqw 7cqw 8cqw;font-size:clamp(15px,4.3cqw,19px);line-height:1.6}
-  .copy h3 {margin:5cqw 0 4cqw;font-size:clamp(27px,8.6cqw,42px)}
-  .copy p+p {margin-top:.7em}
-  .copy p.last {margin-top:1.15em}
-  .running {padding-bottom:2cqw}
-  .paging {font-size:14px;margin-top:15px}
-  .paging button {gap:5px}
-}
-@media(max-width:575px) and (max-height:730px), (orientation:landscape) and (max-height:600px) {
-  .bound:has(#reader:not([hidden])) #journal-title {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .bound:has(#reader:not([hidden])) {padding-top:0}
-}
-@media(max-width:575px) and (max-height:730px) {
-  .copy {font-size:14px;line-height:1.5;padding:4.7cqw 5.6cqw 6cqw}
-  .copy h3 {font-size:25px;margin:3cqw 0}
-  .copy p.last {margin-top:.9em}
-  #reader {padding:10px 0 4px}
-  .paging {margin-top:8px}
-}
-@media(orientation:landscape) and (max-height:600px) {
-  #reader {width:min(100%,175svh);padding:10px 0 4px}
-  .pages article {grid-template-columns:1fr 1.22fr;min-height:0}
-  .pages article::after {display:none}
-  .plate {height:auto}
-  .plate img {position:relative;width:100%;height:auto}
-  .copy {font-size:clamp(13px,2.24cqw,17px);padding:2.5cqw 3cqw;line-height:1.4}
-  :lang(en) .copy {font-size:clamp(12px,2.12cqw,16px);line-height:1.35}
-  .copy h3 {font-size:4.6cqw;margin:2cqw 0}
-  .copy p+p {margin-top:.6em}
-  .copy p.last {margin-top:.85em}
-  .paging {font-size:14px;margin-top:8px}
-}
 @media(max-width:600px) {
   .name {width:76px}
   .mascot {width:38px}
@@ -433,18 +176,13 @@ footer a svg {rotate:-90deg}
   .down svg {width:26px;height:26px}
   .player {width:91vw;border-width:3px}
   #start svg {width:14%}
-  #journal-title {font-size:28px}
-  .shelf {padding:38px 0;gap:35px 7%}
-  .cover {margin-bottom:22px}
-  .hook {font-size:15px;align-items:baseline}
-  .hook svg {width:13px;height:13px}
   footer {font-size:13px;padding:12px 0}
 }
 @media(max-width:359px) {
   .brand {gap:3px}
   .mascot {width:34px}
   .name {width:68px}
-  nav,.hook {font-size:13px}
+  nav {font-size:13px}
 }
 @media(min-aspect-ratio:23/10) {
   .diorama img,.diorama video {object-position:61% 36%}
@@ -507,6 +245,4 @@ footer a svg {rotate:-90deg}
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   *,*:before,*:after {transition:none!important}
-  .issue:hover:not(:active) .cover,.issue:active .cover {transform:rotate(var(--r))}
-  .paging button:active {transform:none}
 }

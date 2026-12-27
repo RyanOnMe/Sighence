@@ -4,14 +4,11 @@ const loop = find('#loop');
 const motion = find('#motion');
 const game = find('#game');
 const start = find('#start');
-const reader = find('#reader');
-const entries = list('.issue');
 const language = find('#language');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let english = false;
 let visible = false;
 let wanted = !reduce.matches;
-let current = 0;
 
 // Only load the film if the first screen is visible and motion is wanted.
 function motionLabel() {
@@ -90,56 +87,6 @@ const onScreen = new IntersectionObserver(([entry]) => {
 onScreen.observe(game);
 game.addEventListener('play', syncMotion);
 game.addEventListener('pause', syncMotion);
-
-// One spread occupies the shelf at a time. Keep the page controls in place while turning.
-const shelf = find('.shelf');
-const journals = find('#journals');
-const profiles = entries.map(entry => document.getElementById(entry.dataset.profile));
-
-function reveal(element, immediate) {
-  const rect = element.getBoundingClientRect();
-  if (rect.top >= 0 && rect.bottom <= innerHeight) return;
-  element.scrollIntoView({
-    block: rect.height > innerHeight ? 'start' : 'center',
-    behavior: immediate || reduce.matches ? 'instant' : 'smooth'
-  });
-}
-
-function readPage(index, immediate) {
-  current = (index + entries.length) % entries.length;
-  const opening = reader.hidden;
-  profiles.forEach((profile, i) => {
-    profile.hidden = i !== current;
-    entries[i].setAttribute('aria-expanded', String(i === current));
-  });
-  shelf.hidden = true;
-  reader.hidden = false;
-  if (opening) reader.focus({preventScroll:true});
-  reveal(journals.offsetHeight <= innerHeight ? journals : reader, immediate);
-}
-
-function closePage(immediate) {
-  reader.hidden = true;
-  shelf.hidden = false;
-  entries[current].setAttribute('aria-expanded', 'false');
-  entries[current].focus({preventScroll:true});
-  reveal(journals.offsetHeight <= innerHeight ? journals : entries[current], immediate);
-}
-
-entries.forEach((button, i) => {
-  button.onclick = event => readPage(i, event.detail === 0);
-});
-find('#prev').onclick = event => readPage(current - 1, event.detail === 0);
-find('#next').onclick = event => readPage(current + 1, event.detail === 0);
-find('#close').onclick = event => closePage(event.detail === 0);
-reader.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || document.fullscreenElement) return;
-  if (event.key === 'Escape') closePage(true);
-  else if (event.key === 'ArrowLeft') readPage(current - 1, true);
-  else if (event.key === 'ArrowRight') readPage(current + 1, true);
-  else return;
-  event.preventDefault();
-});
 
 const labels = [['[data-en]','textContent','en'], ['[data-label]','ariaLabel','label'], ['[data-alt]','alt','alt']]
   .flatMap(([selector,key,field]) => list(selector).map(el => [el,key,el[key],el.dataset[field]]));

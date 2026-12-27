@@ -8,8 +8,10 @@
   <meta name="description" content="世界这么美好，而你是研究生。《唉，科学！》Windows 和 macOS 试玩版下载、实机画面与人物特刊。">
   <link rel="icon" href="assets/mascot.png" type="image/png">
   <link rel="preload" as="image" href="assets/lab-day.webp">
-  <link rel="stylesheet" href="print.css?v=demo1">
-  <script defer src="lab.js?v=cast1"></script>
+  <link rel="stylesheet" href="print.css?v=bound1">
+  <link rel="stylesheet" href="journals.css?v=bound1">
+  <script defer src="lab.js?v=bound1"></script>
+  <script defer src="journals.js?v=bound1"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -75,89 +77,107 @@
       <div class="bound">
         <h2 id="journal-title" data-en="Meet the lab">人物特刊</h2>
         <div class="shelf">
-          <button class="issue student" data-profile="foal" aria-expanded="false" aria-controls="reader">
-            <span class="cover">
-              <span class="ink">
-                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 01</b><b>B–402</b></span>
-                <img class="imprint" src="assets/e-en.svg" alt="">
-                <span class="art rotor">
-                  <span class="disk"></span>
-                  <img class="portrait" src="assets/cover-foal.webp" alt="" width="920" height="920" loading="lazy">
-                  <svg class="orbit" viewBox="0 0 320 300" aria-hidden="true">
-                    <g transform="rotate(-16 160 155)"><ellipse cx="160" cy="155" rx="151" ry="50" stroke="#bb1828" fill="none" stroke-width="2.3" stroke-dasharray="4 5"/>
-                    <g stroke="#bb1828" fill="#fff9ed" stroke-width="3"><circle cx="12" cy="150" r="9"/><circle cx="308" cy="160" r="9"/></g></g>
-                  </svg>
+          <button class="issue student" data-profile="foal" aria-label="翻开第一期，小牛马" data-label="Open issue 01, The Foal"
+                  aria-describedby="hook-foal" aria-expanded="false" aria-controls="reader">
+            <span class="book">
+              <span class="shadow" aria-hidden="true"></span>
+              <span class="binding">
+                <span class="lining" aria-hidden="true"></span>
+                <span class="cover">
+                  <span class="ink">
+                    <img class="portrait" src="assets/portrait-foal.webp"
+                         srcset="assets/portrait-foal-560.webp 560w, assets/portrait-foal.webp 1054w"
+                         sizes="(orientation: portrait) 44vw, (max-width: 1800px) 22vw, 410px"
+                         alt="" width="1054" height="1492" loading="lazy">
+                    <span class="folio" aria-hidden="true"><b>VOL. 01</b><b>B–402</b><b>Nº 01</b></span>
+                    <img class="imprint" src="assets/e-en.svg" alt="">
+                    <span class="cover-title" data-en="The Foal">小牛马</span>
+                    <span class="folio end" aria-hidden="true"><b>GRAD STUDENT</b><b>01 – 02</b></span>
+                    <span class="gloss" aria-hidden="true"></span>
+                  </span>
                 </span>
-                <span class="cover-title" data-en="The Foal">小牛马</span>
-                <span class="folio end" aria-hidden="true"><b>GRAD STUDENT</b><b>01 – 02</b></span>
               </span>
             </span>
-            <span class="hook"><strong data-en="Once things slow down…">等忙完这一阵……</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
+            <span class="hook" id="hook-foal"><strong data-en="Once things slow down…">等忙完这一阵……</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
           </button>
-          <button class="issue senior" data-profile="senior" aria-expanded="false" aria-controls="reader">
-            <span class="cover">
-              <span class="ink">
-                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 02</b><b>B–402</b></span>
-                <img class="imprint" src="assets/e-en.svg" alt="">
-                <span class="art notes">
-                  <svg viewBox="0 0 320 300" class="checklist" aria-hidden="true">
-                    <g transform="translate(206 32) rotate(14)" stroke="#1e459a" stroke-width="3">
-                      <rect width="108" height="136" fill="#fffdf3"/><path d="M22 24h64M22 30h41M42 58h44M42 88h44M42 116h36"/>
-                      <path fill="none" d="M17 48h15v15H17zM17 78h15v15H17zM17 108h15v15H17z"/>
-                      <path d="M16 54l9 8 17-24M16 84l9 8 17-24" fill="none" stroke="#fa562f" stroke-width="6"/>
-                    </g>
-                  </svg>
-                  <img class="portrait" src="assets/cover-senior.webp" alt="" width="920" height="920" loading="lazy">
-                  <svg class="stroke" viewBox="0 0 320 300" aria-hidden="true"><path fill="none" stroke="#f15634" stroke-linecap="round" stroke-width="4" d="M85 168Q-63 292 213 192C364 135 318 101 238 120M50 248l53-13"/></svg>
+          <button class="issue senior" data-profile="senior" aria-label="翻开第二期，师姐" data-label="Open issue 02, The Senior"
+                  aria-describedby="hook-senior" aria-expanded="false" aria-controls="reader">
+            <span class="book">
+              <span class="shadow" aria-hidden="true"></span>
+              <span class="binding">
+                <span class="lining" aria-hidden="true"></span>
+                <span class="cover">
+                  <span class="ink">
+                    <img class="portrait" src="assets/portrait-senior.webp"
+                         srcset="assets/portrait-senior-560.webp 560w, assets/portrait-senior.webp 1054w"
+                         sizes="(orientation: portrait) 44vw, (max-width: 1800px) 22vw, 410px"
+                         alt="" width="1054" height="1492" loading="lazy">
+                    <span class="folio" aria-hidden="true"><b>VOL. 01</b><b>B–402</b><b>Nº 02</b></span>
+                    <img class="imprint" src="assets/e-en.svg" alt="">
+                    <span class="cover-title" data-en="The Senior">师姐</span>
+                    <span class="folio end" aria-hidden="true"><b>SENIOR LABMATE</b><b>03 – 04</b></span>
+                    <span class="gloss" aria-hidden="true"></span>
+                  </span>
                 </span>
-                <span class="cover-title" data-en="The Senior">师姐</span>
-                <span class="folio end" aria-hidden="true"><b>SENIOR LABMATE</b><b>03 – 04</b></span>
               </span>
             </span>
-            <span class="hook"><strong data-en="What about your experiment?">你自己的实验呢？</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
+            <span class="hook" id="hook-senior"><strong data-en="What about your experiment?">你自己的实验呢？</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
           </button>
-          <button class="issue advisor" data-profile="advisor" aria-expanded="false" aria-controls="reader">
-            <span class="cover">
-              <span class="ink">
-                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 03</b><b>B–402</b></span>
-                <img class="imprint" src="assets/e-en.svg" alt="">
-                <span class="art alert">
-                  <img class="portrait" src="assets/cover-advisor.webp" alt="" width="920" height="920" loading="lazy">
-                  <svg class="notice" viewBox="232 10 83 98" aria-hidden="true"><path fill="#ffdb6c" d="M235 90 249 14l23 6-30 73zm15 10 47-45 11 18-55 33z"/></svg>
+          <button class="issue advisor" data-profile="advisor" aria-label="翻开第三期，导师" data-label="Open issue 03, The Advisor"
+                  aria-describedby="hook-advisor" aria-expanded="false" aria-controls="reader">
+            <span class="book">
+              <span class="shadow" aria-hidden="true"></span>
+              <span class="binding">
+                <span class="lining" aria-hidden="true"></span>
+                <span class="cover">
+                  <span class="ink">
+                    <img class="portrait" src="assets/portrait-advisor.webp"
+                         srcset="assets/portrait-advisor-560.webp 560w, assets/portrait-advisor.webp 1054w"
+                         sizes="(orientation: portrait) 44vw, (max-width: 1800px) 22vw, 410px"
+                         alt="" width="1054" height="1492" loading="lazy">
+                    <span class="folio" aria-hidden="true"><b>VOL. 01</b><b>B–402</b><b>Nº 03</b></span>
+                    <img class="imprint" src="assets/e-en.svg" alt="">
+                    <span class="cover-title" data-en="The Advisor">导师</span>
+                    <span class="folio end" aria-hidden="true"><b>RESEARCH ADVISOR</b><b>05 – 06</b></span>
+                    <span class="gloss" aria-hidden="true"></span>
+                  </span>
                 </span>
-                <span class="cover-title" data-en="The Advisor">导师</span>
-                <span class="folio end" aria-hidden="true"><b>RESEARCH ADVISOR</b><b>05 – 06</b></span>
               </span>
             </span>
-            <span class="hook"><strong data-en="Are you at the lab yet?">到实验室了吗？</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
+            <span class="hook" id="hook-advisor"><strong data-en="Are you at the lab yet?">到实验室了吗？</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
           </button>
-          <button class="issue turtle" data-profile="turtle" aria-expanded="false" aria-controls="reader">
-            <span class="cover">
-              <span class="ink">
-                <span class="folio"><b>VOL. 01 &nbsp;/&nbsp; Nº 04</b><b>B–402</b></span>
-                <img class="imprint" src="assets/e-en.svg" alt="">
-                <span class="art dish">
-                  <span class="petri"></span>
-                  <img class="portrait" src="assets/cover-turtle.webp" alt="" width="920" height="920" loading="lazy">
-                  <svg class="bubbles" viewBox="0 0 320 300" aria-hidden="true">
-                    <g fill="#4cab78" stroke="#73d9ac" stroke-width="1.5"><circle cx="18" cy="55" r="29"/><circle cx="300" cy="194" r="30"/><circle cx="78" cy="278" r="14"/><circle cx="285" cy="67" r="17"/></g>
-                    <g fill="#d6ffa0"><circle cx="10" cy="46" r="8"/><circle cx="61" cy="212" r="10"/><circle cx="76" cy="200" r="4"/><circle cx="273" cy="36" r="5"/><circle cx="249" cy="218" r="5"/><circle cx="290" cy="181" r="8"/><circle cx="282" cy="61" r="5"/><circle cx="51" cy="90" r="4"/></g>
-                  </svg>
+          <button class="issue turtle" data-profile="turtle" aria-label="翻开第四期，龟师傅" data-label="Open issue 04, Mr. Turtle"
+                  aria-describedby="hook-turtle" aria-expanded="false" aria-controls="reader">
+            <span class="book">
+              <span class="shadow" aria-hidden="true"></span>
+              <span class="binding">
+                <span class="lining" aria-hidden="true"></span>
+                <span class="cover">
+                  <span class="ink">
+                    <img class="portrait" src="assets/portrait-turtle.webp"
+                         srcset="assets/portrait-turtle-560.webp 560w, assets/portrait-turtle.webp 1054w"
+                         sizes="(orientation: portrait) 44vw, (max-width: 1800px) 22vw, 410px"
+                         alt="" width="1054" height="1492" loading="lazy">
+                    <span class="folio" aria-hidden="true"><b>VOL. 01</b><b>B–402</b><b>Nº 04</b></span>
+                    <img class="imprint" src="assets/e-en.svg" alt="">
+                    <span class="cover-title" data-en="Mr. Turtle">龟师傅</span>
+                    <span class="folio end" aria-hidden="true"><b>LAB TECHNICIAN</b><b>07 – 08</b></span>
+                    <span class="gloss" aria-hidden="true"></span>
+                  </span>
                 </span>
-                <span class="cover-title" data-en="Mr. Turtle">龟师傅</span>
-                <span class="folio end" aria-hidden="true"><b>LAB TECHNICIAN</b><b>07 – 08</b></span>
               </span>
             </span>
-            <span class="hook"><strong data-en="Getting old. Just like me.">太老了，和我一样。</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
+            <span class="hook" id="hook-turtle"><strong data-en="Getting old. Just like me.">太老了，和我一样。</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
           </button>
         </div>
         <section id="reader" tabindex="-1" aria-label="人物特刊" data-label="Meet the lab" hidden>
           <div class="pages" aria-live="polite" aria-atomic="true">
             <article class="student" id="foal" hidden>
               <div class="plate">
-                <img width="1320" height="1320" src="assets/scene-foal.webp" fetchpriority="low"
+                <img draggable="false" width="1320" height="1320" src="assets/scene-foal.webp" fetchpriority="low"
                      alt="小牛马站在两个纸箱中间。一个装着行李，另一个贴着「辛苦啦！」。"
                      data-alt="The foal between two boxes. One holds your things. The other says “Thanks!”">
+                <span class="folio-left" aria-hidden="true">01</span>
               </div>
               <div class="copy">
                 <div class="running"><img src="assets/e-en.svg" alt=""><span>VOL. 01 &nbsp;/&nbsp; Nº 01</span></div>
@@ -165,13 +185,15 @@
                 <p data-en="You’re the new grad student in B-402. The box on the left is yours. Books, a mug, a plant.">你是 B-402 新来的研究生。左边那箱是你的，装着书、杯子和一盆绿植。</p>
                 <p data-en="You sit down to start your own experiment. A text from next door. “You around?”">你正打算做自己的实验，隔壁课题组发来一句「在吗？」</p>
                 <p class="last" data-en="Before you can reply, the box on the right arrives.">你还没回，右边那箱就到了。</p>
+                <span class="folio-right" aria-hidden="true">GRAD STUDENT<b>02</b></span>
               </div>
             </article>
             <article class="senior" id="senior" hidden>
               <div class="plate">
-                <img width="1320" height="1320" src="assets/scene-senior.webp" fetchpriority="low"
+                <img draggable="false" width="1320" height="1320" src="assets/scene-senior.webp" fetchpriority="low"
                      alt="兔子师姐在试管架旁，桌上摆着一只带白色花扣的橙色书包。"
                      data-alt="The rabbit with a rack of tubes and an orange bag with a white daisy clasp.">
+                <span class="folio-left" aria-hidden="true">03</span>
               </div>
               <div class="copy">
                 <div class="running"><img src="assets/e-en.svg" alt=""><span>VOL. 01 &nbsp;/&nbsp; Nº 02</span></div>
@@ -179,13 +201,15 @@
                 <p data-en="She taught you to use the centrifuge. “You’ve probably got it.” By the time word got next door, the “probably” was gone.">师姐教你用离心机。她说你「应该会了」，传到隔壁组，就只剩下「会了」。</p>
                 <p data-en="You’ve spent all afternoon running back and forth. She hands you a bag that fits one more tube.">看你来回跑了一下午，她塞给你一个新书包，比原来多了一格。</p>
                 <p class="last" data-en="“That’s one less trip.”">「能少跑一趟是一趟。」</p>
+                <span class="folio-right" aria-hidden="true">SENIOR LABMATE<b>04</b></span>
               </div>
             </article>
             <article class="advisor" id="advisor" hidden>
               <div class="plate">
-                <img width="1320" height="1320" src="assets/scene-advisor.webp" fetchpriority="low"
+                <img draggable="false" width="1320" height="1320" src="assets/scene-advisor.webp" fetchpriority="low"
                      alt="戴着圆眼镜的猫头鹰导师指着公告，B-402 拟改造为多功能会议室。"
                      data-alt="Your owl advisor points to a notice proposing to turn B-402 into a meeting room.">
+                <span class="folio-left" aria-hidden="true">05</span>
               </div>
               <div class="copy">
                 <div class="running"><img src="assets/e-en.svg" alt=""><span>VOL. 01 &nbsp;/&nbsp; Nº 03</span></div>
@@ -193,13 +217,15 @@
                 <p data-en="Your advisor is at a meeting. A notice on the door says your lab might soon be a meeting room.">你报到那天，导师在外面开会。门口贴着一张通知，B-402 拟改造为多功能会议室。</p>
                 <p data-en="To help save the lab, your advisor asks you to look busy when the inspectors come by.">为了保住实验室，导师叮嘱你，等管理处来检查时，尽量显得忙一些。</p>
                 <p class="last" data-en="You won’t have to pretend.">这倒用不着装。</p>
+                <span class="folio-right" aria-hidden="true">RESEARCH ADVISOR<b>06</b></span>
               </div>
             </article>
             <article class="turtle" id="turtle" hidden>
               <div class="plate">
-                <img width="1320" height="1320" src="assets/scene-turtle.webp" fetchpriority="low"
+                <img draggable="false" width="1320" height="1320" src="assets/scene-turtle.webp" fetchpriority="low"
                      alt="龟师傅一手提着工具箱，一手拿着扳手，低头看亮着红灯的离心机。"
                      data-alt="Mr. Turtle leans over the centrifuge with his wrench and toolbox. The red light is on.">
+                <span class="folio-left" aria-hidden="true">07</span>
               </div>
               <div class="copy">
                 <div class="running"><img src="assets/e-en.svg" alt=""><span>VOL. 01 &nbsp;/&nbsp; Nº 04</span></div>
@@ -207,8 +233,10 @@
                 <p data-en="The centrifuge stops. You call the technician. By the time he gets to the door, you’ve crossed the lab three times.">离心机罢工了。你打电话报修。等设备管理员龟师傅走到门口，你已经跑了三个来回。</p>
                 <p data-en="He crouches down and listens. “Getting old. Just like me.”">他蹲下来听了听。「太老了，和我一样。」</p>
                 <p class="last" data-en="One turn of the wrench and they’re both back at work.">扳手一拧，两个老伙计又开工了。</p>
+                <span class="folio-right" aria-hidden="true">LAB TECHNICIAN<b>08</b></span>
               </div>
             </article>
+            <div class="gutter" aria-hidden="true"></div>
           </div>
           <div class="paging">
             <button id="prev"><svg aria-hidden="true"><use href="#arr"/></svg><span data-en="Previous">上一期</span></button>
