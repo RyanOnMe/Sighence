@@ -4,6 +4,7 @@ const loop = find('#loop');
 const motion = find('#motion');
 const game = find('#game');
 const start = find('#start');
+const quality = find('#quality');
 const language = find('#language');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let english = false;
@@ -47,8 +48,10 @@ motion.onclick = () => {
   if (wanted) game.pause();
   syncMotion();
 };
-// Resolve the journal link before observing the hero, so a scroll through
-// the first screen doesn't start a video download on the way to the covers.
+// Direct links shouldn't start a second video download on the way down.
+if (location.hash === '#gameplay' && !window.scrollY) {
+  find('#gameplay').scrollIntoView({behavior:'instant'});
+}
 if (location.hash === '#journals' && !window.scrollY) {
   for (const image of list('.issue .portrait')) image.fetchPriority = 'high';
   find('#journals').scrollIntoView({behavior:'instant'});
@@ -63,6 +66,16 @@ reduce.addEventListener('change', () => {
   syncMotion();
 });
 
+// The 1080p stream averages 4.5 Mbps. Pick a starting quality, then honor the viewer's choice.
+const hd = game.getAttribute('src');
+const connection = navigator.connection;
+if (connection?.saveData || connection?.downlink < 5 ||
+    ['slow-2g', '2g', '3g'].includes(connection?.effectiveType) ||
+    (!connection && matchMedia('(max-width: 720px)').matches)) {
+  quality.value = '720p';
+}
+quality.hidden = false;
+
 // Start here, then let the native player handle seeking, fullscreen and replay.
 function showPoster() {
   game.controls = false;
@@ -70,6 +83,8 @@ function showPoster() {
 }
 showPoster();
 start.onclick = () => {
+  const src = quality.value === '720p' ? game.dataset.lite : hd;
+  if (game.getAttribute('src') !== src) game.src = src;
   game.controls = true;
   start.hidden = true;
   game.focus({preventScroll:true});
@@ -78,6 +93,12 @@ start.onclick = () => {
 game.addEventListener('play', () => {
   start.hidden = true;
   game.controls = true;
+  // A paused hero can still be downloading when the viewer starts the trailer.
+  if (loop.networkState === loop.NETWORK_LOADING) {
+    loop.classList.remove('ready');
+    loop.removeAttribute('src');
+    loop.load();
+  }
 });
 game.addEventListener('ended', () => {
   if (!document.fullscreenElement && !game.webkitDisplayingFullscreen) {

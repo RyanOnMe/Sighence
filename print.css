@@ -130,6 +130,15 @@ h1 img {width:100%;filter:brightness(0) invert(1)}
 #start svg {width:1.05em;height:1.05em}
 .duration {font-size:.85em;font-variant-numeric:tabular-nums;padding-left:.66em;border-left:1px solid #12233966}
 #start:active .play-label {transform:translateY(.1em)}
+#quality {
+  position:absolute;left:2.4%;top:4%;
+  color:var(--paper);background:#122339db;
+  border:1px solid #ffffff70;border-radius:.6em;
+  font:inherit;font-weight:600;font-size:clamp(12px,1.2vw,18px);
+  min-height:28px;padding:.44em .52em;cursor:pointer;
+}
+#quality:focus-visible {outline:3px solid white;outline-offset:3px}
+#start[hidden] + #quality {display:none}
 
 footer,footer>* {display:flex;align-items:center}
 footer {justify-content:space-between}

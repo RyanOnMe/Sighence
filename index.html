@@ -8,9 +8,9 @@
   <meta name="description" content="世界这么美好，而你是研究生。《唉，科学！》Windows 和 macOS 试玩版下载、实机画面与人物特刊。">
   <link rel="icon" href="assets/mascot.png" type="image/png">
   <link rel="preload" as="image" href="assets/lab-day.webp">
-  <link rel="stylesheet" href="print.css?v=trailer58">
+  <link rel="stylesheet" href="print.css?v=trailer58b">
   <link rel="stylesheet" href="journals.css?v=bound1">
-  <script defer src="lab.js?v=trailer58"></script>
+  <script defer src="lab.js?v=trailer58b"></script>
   <script defer src="journals.js?v=bound1"></script>
 </head>
 <body>
@@ -64,7 +64,8 @@
     </section>
     <section id="gameplay" aria-label="实机" data-label="Gameplay">
       <div class="player">
-        <video id="game" src="assets/first-shift.mp4?v=a90de5ab" poster="assets/shift.jpg?v=a178375a" controls playsinline preload="none" width="1920" height="1080"
+        <video id="game" src="assets/first-shift.mp4?v=a90de5ab" data-lite="assets/first-shift-720p.mp4?v=65dc627d"
+               poster="assets/shift.jpg?v=a178375a" controls playsinline preload="none" width="1920" height="1080"
                aria-label="《唉，科学！》试玩预告片，58 秒" data-label="Sighence demo trailer, 58 seconds">
           <track kind="subtitles" label="简体中文" srclang="zh-Hans" src="assets/shifts.zh-Hans.vtt?v=trailer58">
           <track kind="subtitles" label="English" srclang="en" src="assets/shifts.en.vtt?v=trailer58">
@@ -76,6 +77,10 @@
             <span class="duration">0:58</span>
           </span>
         </button>
+        <select id="quality" aria-label="预告片清晰度" data-label="Trailer quality" hidden>
+          <option>1080p</option>
+          <option>720p</option>
+        </select>
       </div>
     </section>
     <section id="journals" aria-labelledby="journal-title">
