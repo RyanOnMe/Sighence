@@ -103,7 +103,8 @@ game.addEventListener('play', () => {
 game.addEventListener('ended', () => {
   if (!document.fullscreenElement && !game.webkitDisplayingFullscreen) {
     showPoster();
-    game.load();
+    // Restore the cover without discarding buffered media or fetching the film again.
+    start.style.background = `center / cover no-repeat url("${game.poster}")`;
   }
 });
 const onScreen = new IntersectionObserver(([entry]) => {
