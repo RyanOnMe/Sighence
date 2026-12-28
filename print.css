@@ -111,14 +111,25 @@ h1 img {width:100%;filter:brightness(0) invert(1)}
   position:absolute;
   inset:0;
   width:100%;
-  display:grid;
-  place-items:center;
-  color:white;
-  background:#00193626;
-  transition:background .2s;
+  container-type:inline-size;
 }
-#start svg {width:11%;height:auto;aspect-ratio:1;transition:transform .2s var(--ease)}
-#start:active svg {transform:scale(.95)}
+/* Keep the whole poster clickable and the play control below the wordmark. */
+.play-label {
+  position:absolute;
+  left:31.5%;top:84%;
+  translate:-50% -50%;
+  display:flex;align-items:center;gap:.56em;
+  padding:.52em .97em .52em .8em;
+  white-space:nowrap;
+  font-weight:700;font-size:clamp(12px,2.12cqw,32px);line-height:1.15;
+  color:var(--ink);background:#ffcf68;
+  border:max(1.5px,.1em) solid var(--ink);border-radius:2em;
+  box-shadow:0 .14em var(--ink);
+  transition:transform .2s var(--ease),background .2s;
+}
+#start svg {width:1.05em;height:1.05em}
+.duration {font-size:.85em;font-variant-numeric:tabular-nums;padding-left:.66em;border-left:1px solid #12233966}
+#start:active .play-label {transform:translateY(.1em)}
 
 footer,footer>* {display:flex;align-items:center}
 footer {justify-content:space-between}
@@ -130,8 +141,7 @@ footer a svg {rotate:-90deg}
 @media(hover:hover) and (pointer:fine) {
   .down:hover svg {transform:translateY(4px)}
   nav a:hover,nav button:hover {text-decoration:underline;text-underline-offset:.34em}
-  #start:hover {background:#0019363b}
-  #start:hover svg {transform:scale(1.08)}
+  #start:hover:not(:active) .play-label {transform:translateY(-.12em);background:#ffdf8f}
 }
 @media(min-aspect-ratio:1101/1000) and (max-aspect-ratio:3/2) {
   .intro {max-width:42vw}
@@ -175,7 +185,6 @@ footer a svg {rotate:-90deg}
   #motion svg {width:20px;height:20px}
   .down svg {width:26px;height:26px}
   .player {width:91vw;border-width:3px}
-  #start svg {width:14%}
   footer {font-size:13px;padding:12px 0}
 }
 @media(max-width:359px) {

@@ -8,9 +8,9 @@
   <meta name="description" content="世界这么美好，而你是研究生。《唉，科学！》Windows 和 macOS 试玩版下载、实机画面与人物特刊。">
   <link rel="icon" href="assets/mascot.png" type="image/png">
   <link rel="preload" as="image" href="assets/lab-day.webp">
-  <link rel="stylesheet" href="print.css?v=bound1">
+  <link rel="stylesheet" href="print.css?v=trailer58">
   <link rel="stylesheet" href="journals.css?v=bound1">
-  <script defer src="lab.js?v=bound2"></script>
+  <script defer src="lab.js?v=trailer58"></script>
   <script defer src="journals.js?v=bound1"></script>
 </head>
 <body>
@@ -64,12 +64,17 @@
     </section>
     <section id="gameplay" aria-label="实机" data-label="Gameplay">
       <div class="player">
-        <video id="game" src="assets/first-shift.mp4?v=6b8ed89" poster="assets/shift.jpg?v=6b8ed89" controls playsinline preload="none" width="1920" height="1080"
-               aria-label="第一、二章实机混剪，含游戏原声" data-label="Chapters 1 and 2 gameplay with game audio">
-          <track kind="subtitles" label="English" srclang="en" src="assets/shifts.en.vtt">
+        <video id="game" src="assets/first-shift.mp4?v=a90de5ab" poster="assets/shift.jpg?v=a178375a" controls playsinline preload="none" width="1920" height="1080"
+               aria-label="《唉，科学！》试玩预告片，58 秒" data-label="Sighence demo trailer, 58 seconds">
+          <track kind="subtitles" label="简体中文" srclang="zh-Hans" src="assets/shifts.zh-Hans.vtt?v=trailer58">
+          <track kind="subtitles" label="English" srclang="en" src="assets/shifts.en.vtt?v=trailer58">
         </video>
-        <button id="start" aria-label="播放实机" data-label="Play gameplay video" hidden>
-          <svg aria-hidden="true"><use href="#play"/></svg>
+        <button id="start" aria-label="播放预告片，58 秒" data-label="Play trailer, 58 seconds" hidden>
+          <span class="play-label">
+            <svg aria-hidden="true"><use href="#play"/></svg>
+            <span data-en="Play trailer">播放预告片</span>
+            <span class="duration">0:58</span>
+          </span>
         </button>
       </div>
     </section>

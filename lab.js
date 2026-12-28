@@ -102,5 +102,9 @@ language.onclick = () => {
   language.textContent = english ? '中' : 'EN';
   language.setAttribute('aria-label', english ? '切换到中文' : 'Switch to English');
   for (const [el,key,zh,en] of labels) el[key] = english ? en : zh;
+  // Dialogue is already in Chinese on screen. Translate it from the first frame on EN.
+  for (const track of game.textTracks) {
+    track.mode = english && track.language === 'en' ? 'showing' : 'disabled';
+  }
   motionLabel();
 };
